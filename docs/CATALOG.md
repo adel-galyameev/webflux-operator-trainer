@@ -1,0 +1,312 @@
+# Каталог Reactor 3.8.7
+
+308 имён публичных методов: 118 Mono + 190 Flux. Каждый имеет четыре проверяемых сценария. Перегрузки не считаются отдельными операторами. Включены deprecated и служебные методы.
+
+- [Flux.all](flux/all.md) — Проверьте, что все элементы положительные. На пустоте результат true.
+- [Flux.any](flux/any.md) — Проверьте наличие отрицательного элемента.
+- [Flux.as](flux/as.md) — Передайте последовательность функции преобразования через as.
+- [Flux.blockFirst](flux/blockFirst.md) — Получите первый элемент на синхронной границе; не вызывайте blockFirst в event loop.
+- [Flux.blockLast](flux/blockLast.md) — Получите последний элемент на синхронной границе.
+- [Flux.buffer](flux/buffer.md) — Соберите элементы в списки по два.
+- [Flux.bufferTimeout](flux/bufferTimeout.md) — Собирайте по два элемента или выдавайте буфер через секунду.
+- [Flux.bufferUntil](flux/bufferUntil.md) — Закрывайте буфер после каждого элемента 2, включая его.
+- [Flux.bufferUntilChanged](flux/bufferUntilChanged.md) — Группируйте соседние одинаковые значения в буферы.
+- [Flux.bufferWhen](flux/bufferWhen.md) — Откройте один буфер сразу, держите его до завершения источника.
+- [Flux.bufferWhile](flux/bufferWhile.md) — Собирайте последовательные положительные элементы; разделители исключайте.
+- [Flux.cache](flux/cache.md) — Кэшируйте сигналы для повторных подписок.
+- [Flux.cancelOn](flux/cancelOn.md) — Назначьте scheduler для обработки отмены.
+- [Flux.cast](flux/cast.md) — Приведите элементы к Number.
+- [Flux.checkpoint](flux/checkpoint.md) — Добавьте именованную точку диагностики training-checkpoint.
+- [Flux.collect](flux/collect.md) — Соберите элементы в ArrayList через supplier и accumulator.
+- [Flux.collectList](flux/collectList.md) — Соберите все элементы в список, включая пустой список.
+- [Flux.collectMap](flux/collectMap.md) — Соберите карту: ключ — чётность, значение — последний элемент с таким ключом.
+- [Flux.collectMultimap](flux/collectMultimap.md) — Сгруппируйте все элементы по чётности в multimap.
+- [Flux.collectSortedList](flux/collectSortedList.md) — Соберите один список в порядке убывания.
+- [Flux.combineLatest](flux/combineLatest.md) — Комбинируйте последние значения source и Mono.just(10). Синхронный source подписывается первым и успевает завершиться.
+- [Flux.concat](flux/concat.md) — Объедините source и Flux.just(9) через concat. Исследуйте порядок подписок и момент ошибки.
+- [Flux.concatDelayError](flux/concatDelayError.md) — Объедините source и Flux.just(9) через concatDelayError. Исследуйте порядок подписок и момент ошибки.
+- [Flux.concatMap](flux/concatMap.md) — Последовательно разверните x в [x, x*10], сохранив порядок.
+- [Flux.concatMapDelayError](flux/concatMapDelayError.md) — Разверните x в [x, x*10] последовательно с отложенной обработкой ошибки.
+- [Flux.concatMapIterable](flux/concatMapIterable.md) — Последовательно разверните Iterable [x, x*10].
+- [Flux.concatWith](flux/concatWith.md) — Добавьте 9 после успешного завершения источника.
+- [Flux.concatWithValues](flux/concatWithValues.md) — Добавьте 7 и 8 после завершения источника.
+- [Flux.contextCapture](flux/contextCapture.md) — Добавьте захват ThreadLocal-контекста при подписке; без context-propagation это no-op.
+- [Flux.contextWrite](flux/contextWrite.md) — Передайте factor=10 через Context в асинхронное преобразование.
+- [Flux.count](flux/count.md) — Посчитайте элементы.
+- [Flux.create](flux/create.md) — Адаптируйте callback источник: выдайте входные значения или ошибку. Для push предполагается один поток-производитель.
+- [Flux.defaultIfEmpty](flux/defaultIfEmpty.md) — Если источник пустой, верните 99.
+- [Flux.defer](flux/defer.md) — Создавайте источник лениво при подписке.
+- [Flux.deferContextual](flux/deferContextual.md) — Создайте источник с множителем 10, прочитанным из Context.
+- [Flux.delayElements](flux/delayElements.md) — Задерживайте каждый элемент на 100 мс.
+- [Flux.delaySequence](flux/delaySequence.md) — Сдвиньте всю последовательность во времени на секунду.
+- [Flux.delaySubscription](flux/delaySubscription.md) — Отложите подписку на одну секунду.
+- [Flux.delayUntil](flux/delayUntil.md) — Отложите выдачу каждого значения до завершения связанного Mono.
+- [Flux.dematerialize](flux/dematerialize.md) — Материализуйте и восстановите исходные сигналы через dematerialize.
+- [Flux.distinct](flux/distinct.md) — Удалите повторы по всей последовательности.
+- [Flux.distinctUntilChanged](flux/distinctUntilChanged.md) — Удалите только соседние повторы.
+- [Flux.doAfterTerminate](flux/doAfterTerminate.md) — Добавьте doAfterTerminate: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doFinally](flux/doFinally.md) — Добавьте doFinally: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doFirst](flux/doFirst.md) — Добавьте doFirst: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnCancel](flux/doOnCancel.md) — Добавьте doOnCancel: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnComplete](flux/doOnComplete.md) — Добавьте doOnComplete: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnDiscard](flux/doOnDiscard.md) — Добавьте doOnDiscard: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnEach](flux/doOnEach.md) — Добавьте doOnEach: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnError](flux/doOnError.md) — Добавьте doOnError: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnNext](flux/doOnNext.md) — Добавьте doOnNext: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnRequest](flux/doOnRequest.md) — Добавьте doOnRequest: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnSubscribe](flux/doOnSubscribe.md) — Добавьте doOnSubscribe: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.doOnTerminate](flux/doOnTerminate.md) — Добавьте doOnTerminate: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Flux.elapsed](flux/elapsed.md) — Добавьте время между сигналами, затем извлеките исходные значения из Tuple2.
+- [Flux.elementAt](flux/elementAt.md) — Получите элемент с индексом 1 или 99, если его нет.
+- [Flux.empty](flux/empty.md) — Создайте источник без элементов с успешным завершением.
+- [Flux.error](flux/error.md) — Создайте источник с IllegalArgumentException.
+- [Flux.expand](flux/expand.md) — Рекурсивно порождайте x-1 для положительных значений. Сравните обход в ширину expand и в глубину expandDeep.
+- [Flux.expandDeep](flux/expandDeep.md) — Рекурсивно порождайте x-1 для положительных значений. Сравните обход в ширину expand и в глубину expandDeep.
+- [Flux.filter](flux/filter.md) — Оставьте только положительные значения.
+- [Flux.filterWhen](flux/filterWhen.md) — Проверьте положительность через асинхронный Mono<Boolean>.
+- [Flux.first](flux/first.md) — Изучите устаревший first: выберите первый сигнал; замена firstWithSignal.
+- [Flux.firstWithSignal](flux/firstWithSignal.md) — Выберите источник с первым сигналом, включая завершение и ошибку.
+- [Flux.firstWithValue](flux/firstWithValue.md) — Выберите первый источник, выдавший значение; пустоту и ошибку первого компенсирует 99.
+- [Flux.flatMap](flux/flatMap.md) — Для каждого элемента вызовите асинхронное умножение на 10 и разверните результат.
+- [Flux.flatMapDelayError](flux/flatMapDelayError.md) — Объедините результаты внутренних Mono с отложенной ошибкой, concurrency=2 и prefetch=1.
+- [Flux.flatMapIterable](flux/flatMapIterable.md) — Разверните каждый элемент в Iterable [x, x*10].
+- [Flux.flatMapSequential](flux/flatMapSequential.md) — Подписывайтесь на внутренние Mono конкурентно, выдавайте результаты в порядке входа.
+- [Flux.flatMapSequentialDelayError](flux/flatMapSequentialDelayError.md) — Сохраните порядок при concurrency=2, prefetch=1 и отложенной ошибке.
+- [Flux.from](flux/from.md) — Преобразуйте Publisher в реактивный тип.
+- [Flux.fromArray](flux/fromArray.md) — Создайте Flux из входной коллекции через fromArray.
+- [Flux.fromIterable](flux/fromIterable.md) — Создайте Flux из входной коллекции через fromIterable.
+- [Flux.fromStream](flux/fromStream.md) — Создайте Flux из входной коллекции через fromStream.
+- [Flux.generate](flux/generate.md) — Выдавайте один элемент итератора за вызов генератора; завершите после последнего.
+- [Flux.getPrefetch](flux/getPrefetch.md) — Прочитайте подсказку prefetch; -1 обозначает неопределённое значение.
+- [Flux.groupBy](flux/groupBy.md) — Сгруппируйте элементы по чётности, соберите группы и отсортируйте строковые результаты.
+- [Flux.groupJoin](flux/groupJoin.md) — Создайте для каждого левого элемента группу совпадающих правых элементов и разверните суммы.
+- [Flux.handle](flux/handle.md) — Через handle выдайте положительные элементы, умноженные на 10.
+- [Flux.hasElement](flux/hasElement.md) — Проверьте наличие значения 2.
+- [Flux.hasElements](flux/hasElements.md) — Проверьте наличие хотя бы одного элемента.
+- [Flux.hide](flux/hide.md) — Скройте конкретный тип источника, сохранив сигналы.
+- [Flux.ignoreElements](flux/ignoreElements.md) — Игнорируйте элементы, сохраните сигнал завершения.
+- [Flux.index](flux/index.md) — Пронумеруйте элементы с нуля и выдайте строки индекс:значение.
+- [Flux.interval](flux/interval.md) — Выдавайте счётчик раз в секунду, ограничьте количество размером входа.
+- [Flux.join](flux/join.md) — Соедините перекрывающиеся по времени элементы с [10,20]; интервалы остаются открытыми.
+- [Flux.just](flux/just.md) — Создайте источник, выдающий 7.
+- [Flux.last](flux/last.md) — Получите последний элемент или 99 для пустого источника.
+- [Flux.limitRate](flux/limitRate.md) — Ограничьте размер запросов upstream до двух элементов.
+- [Flux.limitRequest](flux/limitRequest.md) — Ограничьте общее число запрашиваемых элементов двумя; изучите устаревший limitRequest.
+- [Flux.log](flux/log.md) — Добавьте журналирование сигналов на уровне FINE.
+- [Flux.map](flux/map.md) — Умножьте каждое значение на 10.
+- [Flux.mapNotNull](flux/mapNotNull.md) — Умножьте положительные значения на 10; остальные превратите в null и исключите.
+- [Flux.materialize](flux/materialize.md) — Превратите сигналы в данные: next:значение, complete или error:сообщение.
+- [Flux.merge](flux/merge.md) — Объедините source и Flux.just(9) через merge. Исследуйте порядок подписок и момент ошибки.
+- [Flux.mergeComparing](flux/mergeComparing.md) — Объедините отсортированный source и [1,4] через mergeComparing. Priority выбирает минимум только среди доступных сейчас элементов.
+- [Flux.mergeComparingDelayError](flux/mergeComparingDelayError.md) — Объедините отсортированный source и [1,4] через mergeComparingDelayError. Priority выбирает минимум только среди доступных сейчас элементов.
+- [Flux.mergeComparingWith](flux/mergeComparingWith.md) — Объедините два отсортированных источника: source и [1,4].
+- [Flux.mergeDelayError](flux/mergeDelayError.md) — Объедините source и Flux.just(9) через mergeDelayError. Исследуйте порядок подписок и момент ошибки.
+- [Flux.mergeOrdered](flux/mergeOrdered.md) — Объедините отсортированный source и [1,4] через mergeOrdered. Priority выбирает минимум только среди доступных сейчас элементов.
+- [Flux.mergeOrderedWith](flux/mergeOrderedWith.md) — Объедините два отсортированных источника: source и [1,4].
+- [Flux.mergePriority](flux/mergePriority.md) — Объедините отсортированный source и [1,4] через mergePriority. Priority выбирает минимум только среди доступных сейчас элементов.
+- [Flux.mergePriorityDelayError](flux/mergePriorityDelayError.md) — Объедините отсортированный source и [1,4] через mergePriorityDelayError. Priority выбирает минимум только среди доступных сейчас элементов.
+- [Flux.mergeSequential](flux/mergeSequential.md) — Объедините source и Flux.just(9) через mergeSequential. Исследуйте порядок подписок и момент ошибки.
+- [Flux.mergeSequentialDelayError](flux/mergeSequentialDelayError.md) — Объедините source и Flux.just(9) через mergeSequentialDelayError. Исследуйте порядок подписок и момент ошибки.
+- [Flux.mergeWith](flux/mergeWith.md) — Объедините источник с Mono.just(9) конкурентно; отсортируйте результат для проверки.
+- [Flux.metrics](flux/metrics.md) — Примените устаревший metrics: исследуйте замену через tap и reactor-core-micrometer.
+- [Flux.name](flux/name.md) — Назовите последовательность orders.
+- [Flux.never](flux/never.md) — Создайте источник без сигналов; тест отменит подписку.
+- [Flux.next](flux/next.md) — Преобразуйте Flux в Mono первого элемента.
+- [Flux.ofType](flux/ofType.md) — Оставьте элементы типа Integer.
+- [Flux.onBackpressureBuffer](flux/onBackpressureBuffer.md) — Буферизуйте до восьми элементов при медленном потребителе.
+- [Flux.onBackpressureDrop](flux/onBackpressureDrop.md) — При отсутствии demand отбрасывайте элементы.
+- [Flux.onBackpressureError](flux/onBackpressureError.md) — При отсутствии demand завершайте поток ошибкой переполнения.
+- [Flux.onBackpressureLatest](flux/onBackpressureLatest.md) — При отсутствии demand сохраняйте только последнее значение.
+- [Flux.onErrorComplete](flux/onErrorComplete.md) — Преобразуйте ошибку источника в успешное завершение.
+- [Flux.onErrorContinue](flux/onErrorContinue.md) — Пропустите элементы 2, вызвавшие ошибку в map, и продолжите обработку остальных.
+- [Flux.onErrorMap](flux/onErrorMap.md) — Преобразуйте ошибку в IllegalArgumentException с сообщением mapped.
+- [Flux.onErrorResume](flux/onErrorResume.md) — При ошибке подпишитесь на резервный Mono.just(99).
+- [Flux.onErrorReturn](flux/onErrorReturn.md) — При ошибке выдайте 99.
+- [Flux.onErrorStop](flux/onErrorStop.md) — Установите STOP-режим обработки ошибок.
+- [Flux.onTerminateDetach](flux/onTerminateDetach.md) — Отсоедините ссылки на подписчика и источник после завершения.
+- [Flux.or](flux/or.md) — Выберите первый сигнал между источником и Mono.never().
+- [Flux.parallel](flux/parallel.md) — Обработайте значения на двух rails, объедините и отсортируйте.
+- [Flux.publish](flux/publish.md) — Используйте источник внутри publish(Function) и умножьте элементы на 10.
+- [Flux.publishNext](flux/publishNext.md) — Разделите первый элемент через устаревший publishNext; изучите shareNext.
+- [Flux.publishOn](flux/publishOn.md) — Перенесите обработку downstream на parallel scheduler.
+- [Flux.push](flux/push.md) — Адаптируйте callback источник: выдайте входные значения или ошибку. Для push предполагается один поток-производитель.
+- [Flux.range](flux/range.md) — Создайте диапазон от 0 длиной, равной размеру входа.
+- [Flux.reduce](flux/reduce.md) — Сложите элементы без начального значения; пустота остаётся пустотой.
+- [Flux.reduceWith](flux/reduceWith.md) — Сложите элементы с начальным значением 10, создаваемым на подписку.
+- [Flux.repeat](flux/repeat.md) — После успешного завершения повторите источник один раз.
+- [Flux.repeatWhen](flux/repeatWhen.md) — После успешного завершения повторите источник один раз.
+- [Flux.replay](flux/replay.md) — Создайте ConnectableFlux с воспроизведением истории и автоподключением.
+- [Flux.retry](flux/retry.md) — Повторите подписку максимум два раза при ошибке.
+- [Flux.retryWhen](flux/retryWhen.md) — Настройте две повторные попытки через Retry; верните исходную ошибку после исчерпания.
+- [Flux.sample](flux/sample.md) — Сэмплируйте последнее значение каждую секунду; финальное значение выдаётся при завершении.
+- [Flux.sampleFirst](flux/sampleFirst.md) — Выдайте первый элемент в секундном окне; остальные синхронные элементы подавите.
+- [Flux.sampleTimeout](flux/sampleTimeout.md) — Выдавайте элемент после периода тишины; финальное значение выдайте при завершении.
+- [Flux.scan](flux/scan.md) — Выдавайте промежуточные суммы без seed.
+- [Flux.scanWith](flux/scanWith.md) — Выдайте seed=10 и промежуточные суммы.
+- [Flux.share](flux/share.md) — Разделите источник между подписчиками.
+- [Flux.shareNext](flux/shareNext.md) — Разделите Mono первого элемента между подписчиками.
+- [Flux.single](flux/single.md) — Потребуйте ровно один элемент; проверяйте ошибки cardinality.
+- [Flux.singleOrEmpty](flux/singleOrEmpty.md) — Разрешите пустоту, но запретите более одного элемента.
+- [Flux.skip](flux/skip.md) — Пропустите первые два элемента.
+- [Flux.skipLast](flux/skipLast.md) — Пропустите последние два элемента.
+- [Flux.skipUntil](flux/skipUntil.md) — Пропускайте до первого значения >=2, включите его в результат.
+- [Flux.skipUntilOther](flux/skipUntilOther.md) — Откройте пропуск элементов сигналом другого Publisher.
+- [Flux.skipWhile](flux/skipWhile.md) — Пропускайте начальные значения <2.
+- [Flux.sort](flux/sort.md) — Выдайте элементы в порядке убывания.
+- [Flux.startWith](flux/startWith.md) — Добавьте 7 и 8 перед источником.
+- [Flux.subscribe](flux/subscribe.md) — Подпишитесь вручную и перенаправьте сигналы в безопасный Flux.create; привяжите отмену.
+- [Flux.subscribeOn](flux/subscribeOn.md) — Перенесите подписку на boundedElastic scheduler.
+- [Flux.subscribeWith](flux/subscribeWith.md) — Подпишитесь через BaseSubscriber и subscribeWith; перенаправьте сигналы и отмену.
+- [Flux.switchIfEmpty](flux/switchIfEmpty.md) — Переключитесь на резервный Mono.just(99), только если источник пуст.
+- [Flux.switchMap](flux/switchMap.md) — Переключайтесь на новый Mono(x*10), отменяя предыдущий внутренний источник.
+- [Flux.switchOnFirst](flux/switchOnFirst.md) — Если первый элемент отрицательный, измените знак всех элементов; иначе сохраните их.
+- [Flux.switchOnNext](flux/switchOnNext.md) — Преобразуйте source в Publisher<Publisher<Integer>> и переключайтесь на последний.
+- [Flux.tag](flux/tag.md) — Добавьте метку module=training.
+- [Flux.take](flux/take.md) — Возьмите первые два элемента и отмените upstream.
+- [Flux.takeLast](flux/takeLast.md) — Оставьте последние два элемента.
+- [Flux.takeUntil](flux/takeUntil.md) — Принимайте элементы до первого 2 включительно.
+- [Flux.takeUntilOther](flux/takeUntilOther.md) — Принимайте значения до сигнала другого Publisher; здесь он никогда не сигнализирует.
+- [Flux.takeWhile](flux/takeWhile.md) — Принимайте начальные элементы <2, исключив первый не подходящий.
+- [Flux.tap](flux/tap.md) — Подключите SignalListener, увеличивающий счётчик на каждом onNext.
+- [Flux.then](flux/then.md) — После успешного завершения источника выдайте 99.
+- [Flux.thenEmpty](flux/thenEmpty.md) — Дождитесь источника и дополнительного Mono<Void>, не выдавая значений.
+- [Flux.thenMany](flux/thenMany.md) — После завершения источника выдайте Flux из 7 и 8.
+- [Flux.timed](flux/timed.md) — Оберните значения в Timed и извлеките исходное значение.
+- [Flux.timeout](flux/timeout.md) — Ограничьте ожидание следующего сигнала двумя секундами.
+- [Flux.timestamp](flux/timestamp.md) — Добавьте время выдачи сигналов, затем извлеките исходные значения.
+- [Flux.toIterable](flux/toIterable.md) — Преобразуйте Flux в блокирующий Iterable и обратно. Только учебная синхронная граница.
+- [Flux.toStream](flux/toStream.md) — Преобразуйте Flux в Stream и обратно; закройте Stream через using.
+- [Flux.toString](flux/toString.md) — Получите диагностическое строковое представление источника и проверьте, что оно непустое.
+- [Flux.transform](flux/transform.md) — Примените переиспользуемое преобразование умножения на 10.
+- [Flux.transformDeferred](flux/transformDeferred.md) — Создавайте преобразование умножения на 10 отдельно для каждой подписки.
+- [Flux.transformDeferredContextual](flux/transformDeferredContextual.md) — Получите множитель 10 из Context и примените его при подписке.
+- [Flux.using](flux/using.md) — Создайте ресурс-счётчик, используйте source и увеличьте счётчик при освобождении.
+- [Flux.usingWhen](flux/usingWhen.md) — Освободите ресурс асинхронно через usingWhen.
+- [Flux.window](flux/window.md) — Разбейте источник на окна по два элемента и соберите каждое окно.
+- [Flux.windowTimeout](flux/windowTimeout.md) — Создавайте окно каждые два элемента или секунду; учитывайте пустое завершающее окно.
+- [Flux.windowUntil](flux/windowUntil.md) — Закрывайте окно после элемента 2 и соберите каждое окно.
+- [Flux.windowUntilChanged](flux/windowUntilChanged.md) — Создавайте новое окно при изменении соседнего значения.
+- [Flux.windowWhen](flux/windowWhen.md) — Откройте одно окно сразу и держите до завершения источника.
+- [Flux.windowWhile](flux/windowWhile.md) — Создавайте окна положительных значений; изучите пустые окна на разделителях.
+- [Flux.withLatestFrom](flux/withLatestFrom.md) — К каждому элементу прибавьте последнее значение второго источника (10).
+- [Flux.zip](flux/zip.md) — Соедините попарно source и [10,20] и сложите значения.
+- [Flux.zipWith](flux/zipWith.md) — Соедините попарно источник с Mono.just(10), сложив значения.
+- [Flux.zipWithIterable](flux/zipWithIterable.md) — Сложите попарно источник с Iterable [10,20].
+- [Mono.and](mono/and.md) — Дождитесь завершения обоих источников без выдачи значений.
+- [Mono.as](mono/as.md) — Передайте последовательность функции преобразования через as.
+- [Mono.block](mono/block.md) — На учебной границе синхронного кода получите значение через block с таймаутом. Не применять в HTTP event loop.
+- [Mono.blockOptional](mono/blockOptional.md) — Получите Optional через blockOptional, замените пустоту на 99. Только синхронная граница.
+- [Mono.cache](mono/cache.md) — Кэшируйте сигналы для повторных подписок.
+- [Mono.cacheInvalidateIf](mono/cacheInvalidateIf.md) — Кэшируйте значение; инвалидируйте отрицательный кэш при следующей подписке. Пустой источник приводит к NoSuchElementException.
+- [Mono.cacheInvalidateWhen](mono/cacheInvalidateWhen.md) — Кэшируйте значение до сигнала триггера Mono.never(). Учтите особую семантику пустого источника.
+- [Mono.cancelOn](mono/cancelOn.md) — Назначьте scheduler для обработки отмены.
+- [Mono.cast](mono/cast.md) — Приведите элементы к Number.
+- [Mono.checkpoint](mono/checkpoint.md) — Добавьте именованную точку диагностики training-checkpoint.
+- [Mono.concatWith](mono/concatWith.md) — Добавьте 9 после успешного завершения источника.
+- [Mono.contextCapture](mono/contextCapture.md) — Добавьте захват ThreadLocal-контекста при подписке; без context-propagation это no-op.
+- [Mono.contextWrite](mono/contextWrite.md) — Передайте factor=10 через Context в асинхронное преобразование.
+- [Mono.create](mono/create.md) — Адаптируйте callback API через Mono.create: значение, пустота или ошибка.
+- [Mono.defaultIfEmpty](mono/defaultIfEmpty.md) — Если источник пустой, верните 99.
+- [Mono.defer](mono/defer.md) — Создавайте источник лениво при подписке.
+- [Mono.deferContextual](mono/deferContextual.md) — Создайте источник с множителем 10, прочитанным из Context.
+- [Mono.delay](mono/delay.md) — Через секунду выдайте 0L.
+- [Mono.delayElement](mono/delayElement.md) — Отложите выдачу значения на секунду; пустоту и ошибку не задерживайте.
+- [Mono.delaySubscription](mono/delaySubscription.md) — Отложите подписку на одну секунду.
+- [Mono.delayUntil](mono/delayUntil.md) — Отложите выдачу каждого значения до завершения связанного Mono.
+- [Mono.dematerialize](mono/dematerialize.md) — Материализуйте и восстановите исходные сигналы через dematerialize.
+- [Mono.doAfterTerminate](mono/doAfterTerminate.md) — Добавьте doAfterTerminate: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doFinally](mono/doFinally.md) — Добавьте doFinally: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doFirst](mono/doFirst.md) — Добавьте doFirst: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnCancel](mono/doOnCancel.md) — Добавьте doOnCancel: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnDiscard](mono/doOnDiscard.md) — Добавьте doOnDiscard: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnEach](mono/doOnEach.md) — Добавьте doOnEach: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnError](mono/doOnError.md) — Добавьте doOnError: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnNext](mono/doOnNext.md) — Добавьте doOnNext: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnRequest](mono/doOnRequest.md) — Добавьте doOnRequest: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnSubscribe](mono/doOnSubscribe.md) — Добавьте doOnSubscribe: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnSuccess](mono/doOnSuccess.md) — Добавьте doOnSuccess: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.doOnTerminate](mono/doOnTerminate.md) — Добавьте doOnTerminate: увеличивайте input.events() при соответствующем событии. Значения не меняйте.
+- [Mono.elapsed](mono/elapsed.md) — Добавьте время между сигналами, затем извлеките исходные значения из Tuple2.
+- [Mono.empty](mono/empty.md) — Создайте источник без элементов с успешным завершением.
+- [Mono.error](mono/error.md) — Создайте источник с IllegalArgumentException.
+- [Mono.expand](mono/expand.md) — Рекурсивно порождайте x-1 для положительных значений. Сравните обход в ширину expand и в глубину expandDeep.
+- [Mono.expandDeep](mono/expandDeep.md) — Рекурсивно порождайте x-1 для положительных значений. Сравните обход в ширину expand и в глубину expandDeep.
+- [Mono.filter](mono/filter.md) — Оставьте только положительные значения.
+- [Mono.filterWhen](mono/filterWhen.md) — Проверьте положительность через асинхронный Mono<Boolean>.
+- [Mono.first](mono/first.md) — Изучите устаревший first: выберите первый сигнал; замена firstWithSignal.
+- [Mono.firstWithSignal](mono/firstWithSignal.md) — Выберите источник с первым сигналом, включая завершение и ошибку.
+- [Mono.firstWithValue](mono/firstWithValue.md) — Выберите первый источник, выдавший значение; пустоту и ошибку первого компенсирует 99.
+- [Mono.flatMap](mono/flatMap.md) — Для каждого элемента вызовите асинхронное умножение на 10 и разверните результат.
+- [Mono.flatMapIterable](mono/flatMapIterable.md) — Разверните каждое значение в Iterable [x, x*10].
+- [Mono.flatMapMany](mono/flatMapMany.md) — Преобразуйте Mono в Flux из исходного значения и значения, умноженного на 10.
+- [Mono.flux](mono/flux.md) — Преобразуйте Mono в Flux, сохранив сигналы.
+- [Mono.from](mono/from.md) — Преобразуйте Publisher в реактивный тип.
+- [Mono.fromCallable](mono/fromCallable.md) — Создайте ленивый Mono из Callable; null должен означать пустоту.
+- [Mono.fromCompletionStage](mono/fromCompletionStage.md) — Адаптируйте CompletionStage лениво для каждой подписки.
+- [Mono.fromDirect](mono/fromDirect.md) — Адаптируйте заведомо одноэлементный Publisher без проверки cardinality.
+- [Mono.fromFuture](mono/fromFuture.md) — Адаптируйте CompletableFuture; null означает пустоту, exceptional completion — ошибку.
+- [Mono.fromRunnable](mono/fromRunnable.md) — Выполните Runnable с побочным эффектом; значений быть не должно.
+- [Mono.fromSupplier](mono/fromSupplier.md) — Создайте ленивый Mono из Supplier; null должен означать пустоту.
+- [Mono.handle](mono/handle.md) — Через handle выдайте положительные элементы, умноженные на 10.
+- [Mono.hasElement](mono/hasElement.md) — Определите, выдал ли Mono значение.
+- [Mono.hide](mono/hide.md) — Скройте конкретный тип источника, сохранив сигналы.
+- [Mono.ignoreElement](mono/ignoreElement.md) — Отбросьте значение, сохраните завершение или ошибку.
+- [Mono.ignoreElements](mono/ignoreElements.md) — Создайте Mono завершения из Publisher, игнорируя элементы.
+- [Mono.just](mono/just.md) — Создайте источник, выдающий 7.
+- [Mono.justOrEmpty](mono/justOrEmpty.md) — Создайте Mono из nullable значения; null означает пустоту.
+- [Mono.log](mono/log.md) — Добавьте журналирование сигналов на уровне FINE.
+- [Mono.map](mono/map.md) — Умножьте каждое значение на 10.
+- [Mono.mapNotNull](mono/mapNotNull.md) — Умножьте положительные значения на 10; остальные превратите в null и исключите.
+- [Mono.materialize](mono/materialize.md) — Превратите сигналы в данные: next:значение, complete или error:сообщение.
+- [Mono.mergeWith](mono/mergeWith.md) — Объедините источник с Mono.just(9) конкурентно; отсортируйте результат для проверки.
+- [Mono.metrics](mono/metrics.md) — Примените устаревший metrics: исследуйте замену через tap и reactor-core-micrometer.
+- [Mono.name](mono/name.md) — Назовите последовательность orders.
+- [Mono.never](mono/never.md) — Создайте источник без сигналов; тест отменит подписку.
+- [Mono.ofType](mono/ofType.md) — Оставьте элементы типа Integer.
+- [Mono.onErrorComplete](mono/onErrorComplete.md) — Преобразуйте ошибку источника в успешное завершение.
+- [Mono.onErrorContinue](mono/onErrorContinue.md) — Пропустите элементы 2, вызвавшие ошибку в map, и продолжите обработку остальных.
+- [Mono.onErrorMap](mono/onErrorMap.md) — Преобразуйте ошибку в IllegalArgumentException с сообщением mapped.
+- [Mono.onErrorResume](mono/onErrorResume.md) — При ошибке подпишитесь на резервный Mono.just(99).
+- [Mono.onErrorReturn](mono/onErrorReturn.md) — При ошибке выдайте 99.
+- [Mono.onErrorStop](mono/onErrorStop.md) — Установите STOP-режим обработки ошибок.
+- [Mono.onTerminateDetach](mono/onTerminateDetach.md) — Отсоедините ссылки на подписчика и источник после завершения.
+- [Mono.or](mono/or.md) — Выберите первый сигнал между источником и Mono.never().
+- [Mono.publish](mono/publish.md) — Используйте источник внутри publish(Function) и умножьте элементы на 10.
+- [Mono.publishOn](mono/publishOn.md) — Перенесите обработку downstream на parallel scheduler.
+- [Mono.repeat](mono/repeat.md) — После успешного завершения повторите источник один раз.
+- [Mono.repeatWhen](mono/repeatWhen.md) — После успешного завершения повторите источник один раз.
+- [Mono.repeatWhenEmpty](mono/repeatWhenEmpty.md) — Повторите пустой Mono максимум два раза; исчерпание повторов замените на 99, исходную ошибку сохраните.
+- [Mono.retry](mono/retry.md) — Повторите подписку максимум два раза при ошибке.
+- [Mono.retryWhen](mono/retryWhen.md) — Настройте две повторные попытки через Retry; верните исходную ошибку после исчерпания.
+- [Mono.sequenceEqual](mono/sequenceEqual.md) — Сравните последовательность с Mono.just(2).
+- [Mono.share](mono/share.md) — Разделите источник между подписчиками.
+- [Mono.single](mono/single.md) — Потребуйте ровно одно значение; пустота — ошибка.
+- [Mono.singleOptional](mono/singleOptional.md) — Оберните результат в Optional, отобразите пустоту строкой empty.
+- [Mono.subscribe](mono/subscribe.md) — Подпишитесь вручную и перенаправьте сигналы в безопасный Flux.create; привяжите отмену.
+- [Mono.subscribeOn](mono/subscribeOn.md) — Перенесите подписку на boundedElastic scheduler.
+- [Mono.subscribeWith](mono/subscribeWith.md) — Подпишитесь через BaseSubscriber и subscribeWith; перенаправьте сигналы и отмену.
+- [Mono.switchIfEmpty](mono/switchIfEmpty.md) — Переключитесь на резервный Mono.just(99), только если источник пуст.
+- [Mono.tag](mono/tag.md) — Добавьте метку module=training.
+- [Mono.take](mono/take.md) — Завершите Mono без ошибки, если он не успеет выдать сигнал за секунду.
+- [Mono.takeUntilOther](mono/takeUntilOther.md) — Принимайте значения до сигнала другого Publisher; здесь он никогда не сигнализирует.
+- [Mono.tap](mono/tap.md) — Подключите SignalListener, увеличивающий счётчик на каждом onNext.
+- [Mono.then](mono/then.md) — После успешного завершения источника выдайте 99.
+- [Mono.thenEmpty](mono/thenEmpty.md) — Дождитесь источника и дополнительного Mono<Void>, не выдавая значений.
+- [Mono.thenMany](mono/thenMany.md) — После завершения источника выдайте Flux из 7 и 8.
+- [Mono.thenReturn](mono/thenReturn.md) — После успешного завершения замените результат на 99.
+- [Mono.timed](mono/timed.md) — Оберните значения в Timed и извлеките исходное значение.
+- [Mono.timeout](mono/timeout.md) — Ограничьте ожидание следующего сигнала двумя секундами.
+- [Mono.timestamp](mono/timestamp.md) — Добавьте время выдачи сигналов, затем извлеките исходные значения.
+- [Mono.toFuture](mono/toFuture.md) — Преобразуйте Mono в CompletableFuture и обратно; сохраните сигналы.
+- [Mono.toString](mono/toString.md) — Получите диагностическое строковое представление источника и проверьте, что оно непустое.
+- [Mono.transform](mono/transform.md) — Примените переиспользуемое преобразование умножения на 10.
+- [Mono.transformDeferred](mono/transformDeferred.md) — Создавайте преобразование умножения на 10 отдельно для каждой подписки.
+- [Mono.transformDeferredContextual](mono/transformDeferredContextual.md) — Получите множитель 10 из Context и примените его при подписке.
+- [Mono.using](mono/using.md) — Создайте ресурс-счётчик, используйте source и увеличьте счётчик при освобождении.
+- [Mono.usingWhen](mono/usingWhen.md) — Освободите ресурс асинхронно через usingWhen.
+- [Mono.when](mono/when.md) — Дождитесь завершения источника и Mono.just(9), не выдавая значений. Для DelayError ошибка откладывается до завершения остальных.
+- [Mono.whenDelayError](mono/whenDelayError.md) — Дождитесь завершения источника и Mono.just(9), не выдавая значений. Для DelayError ошибка откладывается до завершения остальных.
+- [Mono.zip](mono/zip.md) — Соедините источник и Mono.just(10), сложите значения. Исследуйте поведение пустого источника.
+- [Mono.zipDelayError](mono/zipDelayError.md) — Соедините источник и Mono.just(10), сложите значения. Исследуйте поведение пустого источника.
+- [Mono.zipWhen](mono/zipWhen.md) — Для значения x получите Mono(x*10), затем сложите оба результата.
+- [Mono.zipWith](mono/zipWith.md) — Соедините попарно источник с Mono.just(10), сложив значения.

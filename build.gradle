@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.1'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+group = 'dev.adel'
+version = '1.0.0'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+repositories { mavenCentral() }
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webflux-test'
+    testImplementation 'io.projectreactor:reactor-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+tasks.named('test') {
+    useJUnitPlatform { excludeTags 'exercise' }
+    testLogging { events 'failed'; exceptionFormat = 'short' }
+}
+tasks.register('exerciseTest', Test) {
+    description = 'Проверить ваши решения: -Poperator=Flux.map или -Poperator=Mono.*'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform { includeTags 'exercise' }
+    systemProperty 'operator', providers.gradleProperty('operator').getOrElse('*')
+    testLogging { events 'passed', 'failed'; exceptionFormat = 'short' }
+}
+tasks.named('exerciseTest') { useJUnitPlatform { excludeTags 'webflux-exercise' } }
+tasks.register('webfluxTest', Test) {
+    description = 'Проверить HTTP-задания WebFluxExercises через WebTestClient'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform { includeTags 'webflux-exercise' }
+    testLogging { events 'passed', 'failed'; exceptionFormat = 'short' }
+}
